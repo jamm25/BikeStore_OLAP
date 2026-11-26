@@ -1,0 +1,28 @@
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Generated SQL export batches
+results/results_*/
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# SQL Server database files created on a developer machine
+*.mdf
+*.ndf
+*.ldf
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
