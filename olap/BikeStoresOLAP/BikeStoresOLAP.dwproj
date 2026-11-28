@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ProductVersion>16.0.0.0</ProductVersion>
+  <SchemaVersion>9.0.2.10</SchemaVersion>
+  <Database>
+    <Name>BikeStoresOLAP.database</Name>
+    <FullPath>BikeStoresOLAP.database</FullPath>
+  </Database>
+  <Cubes>
+    <ProjectItem>
+      <Name>BikeStores Sales.cube</Name>
+      <FullPath>BikeStores Sales.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>BikeStores Sales.partitions</Name>
+          <FullPath>BikeStores Sales.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
+  </Cubes>
+  <Dimensions>
+    <ProjectItem>
+      <Name>Date.dim</Name>
+      <FullPath>Date.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Product.dim</Name>
+      <FullPath>Product.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Store.dim</Name>
+      <FullPath>Store.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Staff.dim</Name>
+      <FullPath>Staff.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Customer.dim</Name>
+      <FullPath>Customer.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Order Status.dim</Name>
+      <FullPath>Order Status.dim</FullPath>
+    </ProjectItem>
+  </Dimensions>
+  <DataSources>
+    <ProjectItem>
+      <Name>BikeStoresDW.ds</Name>
+      <FullPath>BikeStoresDW.ds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <DataSourceViews>
+    <ProjectItem>
+      <Name>BikeStoresDW.dsv</Name>
+      <FullPath>BikeStoresDW.dsv</FullPath>
+    </ProjectItem>
+  </DataSourceViews>
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <OutputPath>bin\</OutputPath>
+        <ConnectionMappings>
+          <ConfigurationSetting>
+            <Id>BikeStoresDW</Id>
+            <Name>BikeStoresDW</Name>
+            <Value xsi:type="xsd:string">Provider=MSOLEDBSQL;Data Source=.\SQLEXPRESS;Integrated Security=SSPI;Initial Catalog=BikeStoresDW;Use Encryption for Data=True;Trust Server Certificate=True</Value>
+          </ConfigurationSetting>
+        </ConnectionMappings>
+        <ConnectionSecurityMappings>
+          <ConfigurationSetting>
+            <Id>BikeStoresDW</Id>
+            <Name>BikeStoresDW</Name>
+            <Value xsi:type="xsd:int">0</Value>
+          </ConfigurationSetting>
+        </ConnectionSecurityMappings>
+      </Options>
+    </Configuration>
+  </Configurations>
+</Project>

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>BikeStoresDW</ID>
+  <Name>BikeStoresDW Star Schema</Name>
+  <DataSourceID>BikeStoresDW</DataSourceID>
+  <Schema>
+    <xs:schema id="BikeStoresDW" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="BikeStoresDW" msdata:IsDataSet="true" msdata:Locale="">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_DimDate" msprop:DbTableName="DimDate" msprop:FriendlyName="DimDate" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:DataSize="4" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" type="xs:int" />
+                  <xs:element name="FullDate" msprop:DataSize="3" msprop:FriendlyName="FullDate" msprop:DbColumnName="FullDate" type="xs:dateTime" />
+                  <xs:element name="CalendarYear" msprop:DataSize="4" msprop:FriendlyName="CalendarYear" msprop:DbColumnName="CalendarYear" type="xs:int" />
+                  <xs:element name="QuarterNumber" msprop:DataSize="4" msprop:FriendlyName="QuarterNumber" msprop:DbColumnName="QuarterNumber" type="xs:int" />
+                  <xs:element name="YearQuarterKey" msprop:DataSize="4" msprop:FriendlyName="YearQuarterKey" msprop:DbColumnName="YearQuarterKey" type="xs:int" />
+                  <xs:element name="YearQuarterLabel" msprop:DataSize="7" msprop:FriendlyName="YearQuarterLabel" msprop:DbColumnName="YearQuarterLabel">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MonthNumber" msprop:DataSize="4" msprop:FriendlyName="MonthNumber" msprop:DbColumnName="MonthNumber" type="xs:int" />
+                  <xs:element name="YearMonthKey" msprop:DataSize="4" msprop:FriendlyName="YearMonthKey" msprop:DbColumnName="YearMonthKey" type="xs:int" />
+                  <xs:element name="YearMonthLabel" msprop:DataSize="7" msprop:FriendlyName="YearMonthLabel" msprop:DbColumnName="YearMonthLabel">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DayOfMonth" msprop:DataSize="4" msprop:FriendlyName="DayOfMonth" msprop:DbColumnName="DayOfMonth" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimProduct" msprop:DbTableName="DimProduct" msprop:FriendlyName="DimProduct" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="ProductKey" msprop:DataSize="4" msprop:FriendlyName="ProductKey" msprop:DbColumnName="ProductKey" type="xs:int" />
+                  <xs:element name="ProductName" msprop:DataSize="255" msprop:FriendlyName="ProductName" msprop:DbColumnName="ProductName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="BrandKey" msprop:DataSize="4" msprop:FriendlyName="BrandKey" msprop:DbColumnName="BrandKey" type="xs:int" />
+                  <xs:element name="BrandName" msprop:DataSize="255" msprop:FriendlyName="BrandName" msprop:DbColumnName="BrandName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CategoryKey" msprop:DataSize="4" msprop:FriendlyName="CategoryKey" msprop:DbColumnName="CategoryKey" type="xs:int" />
+                  <xs:element name="CategoryName" msprop:DataSize="255" msprop:FriendlyName="CategoryName" msprop:DbColumnName="CategoryName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ModelYear" msprop:DataSize="2" msprop:FriendlyName="ModelYear" msprop:DbColumnName="ModelYear" type="xs:short" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimStore" msprop:DbTableName="DimStore" msprop:FriendlyName="DimStore" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="StoreKey" msprop:DataSize="4" msprop:FriendlyName="StoreKey" msprop:DbColumnName="StoreKey" type="xs:int" />
+                  <xs:element name="StoreName" msprop:DataSize="255" msprop:FriendlyName="StoreName" msprop:DbColumnName="StoreName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="StoreCity" msprop:DataSize="255" msprop:FriendlyName="StoreCity" msprop:DbColumnName="StoreCity">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="StoreState" msprop:DataSize="10" msprop:FriendlyName="StoreState" msprop:DbColumnName="StoreState">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="StoreZipCode" msprop:DataSize="7" msprop:FriendlyName="StoreZipCode" msprop:DbColumnName="StoreZipCode">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="StoreCityKey" msprop:DataSize="266" msprop:FriendlyName="StoreCityKey" msprop:DbColumnName="StoreCityKey">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="266" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimStaff" msprop:DbTableName="DimStaff" msprop:FriendlyName="DimStaff" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="StaffKey" msprop:DataSize="4" msprop:FriendlyName="StaffKey" msprop:DbColumnName="StaffKey" type="xs:int" />
+                  <xs:element name="StaffName" msprop:DataSize="101" msprop:FriendlyName="StaffName" msprop:DbColumnName="StaffName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="101" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IsActive" msprop:DataSize="1" msprop:FriendlyName="IsActive" msprop:DbColumnName="IsActive" type="xs:unsignedByte" />
+                  <xs:element name="CurrentStoreKey" msprop:DataSize="4" msprop:FriendlyName="CurrentStoreKey" msprop:DbColumnName="CurrentStoreKey" type="xs:int" />
+                  <xs:element name="ManagerKey" msprop:DataSize="4" msprop:FriendlyName="ManagerKey" msprop:DbColumnName="ManagerKey" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimCustomer" msprop:DbTableName="DimCustomer" msprop:FriendlyName="DimCustomer" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CustomerKey" msprop:DataSize="4" msprop:FriendlyName="CustomerKey" msprop:DbColumnName="CustomerKey" type="xs:int" />
+                  <xs:element name="CustomerName" msprop:DataSize="511" msprop:FriendlyName="CustomerName" msprop:DbColumnName="CustomerName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="511" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CustomerCity" msprop:DataSize="50" msprop:FriendlyName="CustomerCity" msprop:DbColumnName="CustomerCity">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CustomerState" msprop:DataSize="25" msprop:FriendlyName="CustomerState" msprop:DbColumnName="CustomerState">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="25" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CustomerZipCode" msprop:DataSize="7" msprop:FriendlyName="CustomerZipCode" msprop:DbColumnName="CustomerZipCode">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CustomerCityKey" msprop:DataSize="76" msprop:FriendlyName="CustomerCityKey" msprop:DbColumnName="CustomerCityKey">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="76" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimOrderStatus" msprop:DbTableName="DimOrderStatus" msprop:FriendlyName="DimOrderStatus" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="OrderStatusKey" msprop:DataSize="1" msprop:FriendlyName="OrderStatusKey" msprop:DbColumnName="OrderStatusKey" type="xs:unsignedByte" />
+                  <xs:element name="StatusName" msprop:DataSize="10" msprop:FriendlyName="StatusName" msprop:DbColumnName="StatusName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="StatusVietnamese" msprop:DataSize="20" msprop:FriendlyName="StatusVietnamese" msprop:DbColumnName="StatusVietnamese">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactSales" msprop:DbTableName="FactSales" msprop:FriendlyName="FactSales" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="OrderID" msprop:DataSize="4" msprop:FriendlyName="OrderID" msprop:DbColumnName="OrderID" type="xs:int" />
+                  <xs:element name="ItemID" msprop:DataSize="4" msprop:FriendlyName="ItemID" msprop:DbColumnName="ItemID" type="xs:int" />
+                  <xs:element name="OrderDateKey" msprop:DataSize="4" msprop:FriendlyName="OrderDateKey" msprop:DbColumnName="OrderDateKey" type="xs:int" />
+                  <xs:element name="ProductKey" msprop:DataSize="4" msprop:FriendlyName="ProductKey" msprop:DbColumnName="ProductKey" type="xs:int" />
+                  <xs:element name="StoreKey" msprop:DataSize="4" msprop:FriendlyName="StoreKey" msprop:DbColumnName="StoreKey" type="xs:int" />
+                  <xs:element name="StaffKey" msprop:DataSize="4" msprop:FriendlyName="StaffKey" msprop:DbColumnName="StaffKey" type="xs:int" />
+                  <xs:element name="CustomerKey" msprop:DataSize="4" msprop:FriendlyName="CustomerKey" msprop:DbColumnName="CustomerKey" type="xs:int" />
+                  <xs:element name="OrderStatusKey" msprop:DataSize="1" msprop:FriendlyName="OrderStatusKey" msprop:DbColumnName="OrderStatusKey" type="xs:unsignedByte" />
+                  <xs:element name="Quantity" msprop:DataSize="4" msprop:FriendlyName="Quantity" msprop:DbColumnName="Quantity" type="xs:int" />
+                  <xs:element name="UnitPrice" msprop:DataSize="9" msprop:FriendlyName="UnitPrice" msprop:DbColumnName="UnitPrice" type="xs:decimal" />
+                  <xs:element name="DiscountRate" msprop:DataSize="5" msprop:FriendlyName="DiscountRate" msprop:DbColumnName="DiscountRate" type="xs:decimal" />
+                  <xs:element name="GrossAmount" msprop:DataSize="9" msprop:FriendlyName="GrossAmount" msprop:DbColumnName="GrossAmount" type="xs:decimal" />
+                  <xs:element name="DiscountAmount" msprop:DataSize="9" msprop:FriendlyName="DiscountAmount" msprop:DbColumnName="DiscountAmount" type="xs:decimal" />
+                  <xs:element name="NetAmount" msprop:DataSize="9" msprop:FriendlyName="NetAmount" msprop:DbColumnName="NetAmount" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimDate" />
+          <xs:field xpath="DateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimProduct_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimProduct" />
+          <xs:field xpath="ProductKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimStore_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimStore" />
+          <xs:field xpath="StoreKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimStaff_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimStaff" />
+          <xs:field xpath="StaffKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimCustomer_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimCustomer" />
+          <xs:field xpath="CustomerKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimOrderStatus_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimOrderStatus" />
+          <xs:field xpath="OrderStatusKey" />
+        </xs:unique>
+        <xs:unique name="dbo_FactSales_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactSales" />
+          <xs:field xpath="OrderID" />
+          <xs:field xpath="ItemID" />
+        </xs:unique>
+        <xs:keyref name="FK_FactSales_DimOrderStatus" refer="dbo_DimOrderStatus_Constraint1">
+          <xs:selector xpath=".//dbo_FactSales" />
+          <xs:field xpath="OrderStatusKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactSales_DimCustomer" refer="dbo_DimCustomer_Constraint1">
+          <xs:selector xpath=".//dbo_FactSales" />
+          <xs:field xpath="CustomerKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactSales_DimStaff" refer="dbo_DimStaff_Constraint1">
+          <xs:selector xpath=".//dbo_FactSales" />
+          <xs:field xpath="StaffKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactSales_DimStore" refer="dbo_DimStore_Constraint1">
+          <xs:selector xpath=".//dbo_FactSales" />
+          <xs:field xpath="StoreKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactSales_DimProduct" refer="dbo_DimProduct_Constraint1">
+          <xs:selector xpath=".//dbo_FactSales" />
+          <xs:field xpath="ProductKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactSales_DimDate" refer="Constraint1">
+          <xs:selector xpath=".//dbo_FactSales" />
+          <xs:field xpath="OrderDateKey" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <BikeStoresDW xmlns="" />
+  </Schema>
+</DataSourceView>

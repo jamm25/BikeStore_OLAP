@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Cube xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>BikeStores Sales</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Sales</ID>
+      <Partitions>
+        <Partition>
+          <ID>Sales All</ID>
+          <Name>Sales All</Name>
+          <Source xsi:type="TableBinding" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <DataSourceID>BikeStoresDW</DataSourceID>
+            <DbSchemaName>dbo</DbSchemaName>
+            <DbTableName>FactSales</DbTableName>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Sales Orders</ID>
+      <Partitions>
+        <Partition>
+          <ID>Sales Orders All</ID>
+          <Name>Sales Orders All</Name>
+          <Source xsi:type="TableBinding" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <DataSourceID>BikeStoresDW</DataSourceID>
+            <DbSchemaName>dbo</DbSchemaName>
+            <DbTableName>FactSales</DbTableName>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

@@ -1,0 +1,90 @@
+/*
+BikeStores Sales - chay TUNG cau SELECT trong SSMS (Server type: Analysis Services).
+Database SSAS: BikeStoresOLAP. Cube phai duoc Deploy va Process thanh cong.
+Net Sales/Units/Orders mac dinh chua loc trang thai; Completed measures loc Status=4.
+Khi so sanh cac Status tren hang, dung raw measures; Completed* co dinh Status=4.
+Khong cong Orders qua cac nhom san pham: day la DistinctCount(OrderID).
+*/
+
+-- 01. KPI bo mau: 4722 lines, 1615 orders, Completed 1445 orders / 6318 units,
+-- Net Sales 6662615.24 va AOV 4610.81 (dinh dang hien thi).
+SELECT
+  {[Measures].[Sales Lines], [Measures].[Orders],
+   [Measures].[Completed Net Sales], [Measures].[Completed Units],
+   [Measures].[Completed Orders], [Measures].[Average Order Value],
+   [Measures].[Weighted Discount Rate]} ON COLUMNS
+FROM [BikeStores Sales];
+
+-- 02. Doi soat Completed lines = 4214; raw Net Sales tai Status=4.
+SELECT
+  {[Measures].[Sales Lines], [Measures].[Net Sales],
+   [Measures].[Units], [Measures].[Orders]} ON COLUMNS
+FROM [BikeStores Sales]
+WHERE ([Order Status].[Status].&[4]);
+
+-- 03. ROLL-UP: doanh thu hoan tat o muc nam.
+-- 2018 chi co Completed den 31/03, khong dien giai nhu mot nam day du.
+SELECT {[Measures].[Completed Net Sales]} ON COLUMNS,
+  NON EMPTY [Date].[Year].[Year].Members ON ROWS
+FROM [BikeStores Sales];
+
+-- 04. DRILL-DOWN: mo nam 2017 xuong quy; giu dong tong nam de doi chieu.
+SELECT {[Measures].[Completed Net Sales], [Measures].[Completed Orders]} ON COLUMNS,
+  DrilldownLevel({[Date].[Calendar].[Year].&[2017]}) ON ROWS
+FROM [BikeStores Sales];
+
+-- 05. DRILL-DOWN tiep: quy 1/2017 xuong cac thang, tai Baldwin Bikes (StoreKey=2).
+SELECT {[Measures].[Completed Net Sales], [Measures].[Completed Units]} ON COLUMNS,
+  [Date].[Calendar].[Quarter].&[20171].Children ON ROWS
+FROM [BikeStores Sales]
+WHERE ([Store].[Store].&[2]);
+
+-- 06. SLICE: co dinh nam 2017, xem Cua hang x Danh muc.
+SELECT {[Measures].[Completed Net Sales], [Measures].[Completed Orders]} ON COLUMNS,
+  NON EMPTY
+    ([Store].[Store].[Store].Members * [Product].[Category].[Category].Members) ON ROWS
+FROM [BikeStores Sales]
+WHERE ([Date].[Year].&[2017]);
+
+-- 07. DICE: Q1/2018, cua hang 1/2, thuong hieu Electra(1)/Trek(9).
+SELECT {[Measures].[Completed Net Sales], [Measures].[Completed Units]} ON COLUMNS,
+  NON EMPTY
+    ({[Store].[Store].&[1], [Store].[Store].&[2]} *
+     {[Product].[Brand].&[1], [Product].[Brand].&[9]}) ON ROWS
+FROM [BikeStores Sales]
+WHERE ([Date].[Quarter].&[20181]);
+
+-- 08. PIVOT: cua hang tren cot, nam tren hang.
+SELECT
+  ([Store].[Store].[Store].Members * {[Measures].[Completed Net Sales]}) ON COLUMNS,
+  NON EMPTY [Date].[Year].[Year].Members ON ROWS
+FROM [BikeStores Sales];
+
+-- 09. PIVOT dao truc cua cau 08.
+SELECT
+  ([Date].[Year].[Year].Members * {[Measures].[Completed Net Sales]}) ON COLUMNS,
+  NON EMPTY [Store].[Store].[Store].Members ON ROWS
+FROM [BikeStores Sales];
+
+-- 10. TOP 10 san pham theo doanh thu hoan tat nam 2017.
+SELECT {[Measures].[Completed Net Sales], [Measures].[Completed Units],
+        [Measures].[Completed Orders]} ON COLUMNS,
+  TopCount(
+    NonEmpty([Product].[Product].[Product].Members, [Measures].[Completed Net Sales]),
+    10, [Measures].[Completed Net Sales]) ON ROWS
+FROM [BikeStores Sales]
+WHERE ([Date].[Year].&[2017]);
+
+-- 11. So sanh CUNG KY quy 1 giua 2016, 2017, 2018.
+SELECT {[Measures].[Completed Net Sales], [Measures].[Completed Orders],
+        [Measures].[Average Order Value]} ON COLUMNS,
+  {[Date].[Quarter].&[20161], [Date].[Quarter].&[20171],
+   [Date].[Quarter].&[20181]} ON ROWS
+FROM [BikeStores Sales];
+
+-- 12. Phan tich nhan vien theo cua hang cua giao dich nam 2017.
+SELECT {[Measures].[Completed Net Sales], [Measures].[Completed Orders]} ON COLUMNS,
+  NON EMPTY
+    ([Store].[Store].[Store].Members * [Staff].[Staff].[Staff].Members) ON ROWS
+FROM [BikeStores Sales]
+WHERE ([Date].[Year].&[2017]);

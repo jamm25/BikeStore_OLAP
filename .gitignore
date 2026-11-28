@@ -26,3 +26,15 @@ results/results_*/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Visual Studio / Analysis Services local state and build output
+.vs/
+**/bin/
+**/obj/
+*.dwproj.user
+*.suo
+*.cache
+*.asdatabase
+*.deploymentoptions
+*.deploymenttargets
+*.configsettings

@@ -1,6 +1,8 @@
-# BikeStores OLAP Dashboard
 
-Phân tích đa chiều (OLAP/ROLAP) cho cơ sở dữ liệu mẫu **BikeStores**. Dự án dùng SQL Server để tạo dữ liệu và các view phân tích, Python để kiểm tra độc lập và tạo snapshot, cùng một dashboard HTML có thể mở trực tiếp trên trình duyệt.
+
+Phân tích đa chiều cho cơ sở dữ liệu mẫu **BikeStores**: tạo **kho dữ liệu dạng lược đồ sao trong SQL Server**, sau đó xây dựng và phân tích **cube SSAS Multidimensional bằng Visual Studio**. Mở [`olap/BikeStoresOLAP.sln`](olap/BikeStoresOLAP.sln) và làm theo [hướng dẫn Visual Studio](olap/README.md).
+
+Phần chính của bài dùng SQL, SSAS và MDX. Các view ROLAP, dashboard HTML, Python và file CSV là phần bổ trợ có sẵn, không bắt buộc cho quy trình SSAS.
 
 ## Cấu trúc thư mục
 
@@ -10,7 +12,16 @@ database/
   02_load_sample_data.sql        # Nạp dữ liệu mẫu
   03_olap_views.sql              # Tạo schema analytics, dimension/fact views
   04_olap_queries.sql            # Các truy vấn roll-up, drill-down, slice, dice, cube...
+  05_create_star_schema.sql      # Tạo BikeStoresDW và các bảng fact/dimension vật lý
+  06_load_star_schema.sql        # ETL từ BikeStores sang BikeStoresDW
+  07_validate_star_schema.sql    # Đối soát khóa, số dòng và doanh thu
+olap/
+  BikeStoresOLAP.sln             # Solution mở bằng Visual Studio
+  BikeStoresOLAP/                # Project SSAS, Data Source, DSV, dimensions và cube
+  queries/01_sales_analysis.mdx  # Các truy vấn phân tích cube
+  README.md                     # Hướng dẫn dựng, triển khai, process và browse cube
 scripts/
+  Setup-BikeStores-StarSchema.ps1 # Tạo, nạp và kiểm tra kho dữ liệu; không xuất CSV
   Setup-And-Run-BikeStores-Olap.ps1
   Refresh-BikeStores-Dashboard.ps1
   Test-SqlConnection.ps1
@@ -23,16 +34,37 @@ dashboard/
   dashboard.template.html        # Template giao diện
   index.html                     # Snapshot có sẵn để mở trên trình duyệt
 results/                          # CSV truy vấn được tạo lại khi chạy setup
+Tai_lieu_tra_loi_van_dap_BikeStores.docx  # Câu trả lời ôn vấn đáp theo 10 giai đoạn
 ```
 
 ## Yêu cầu
 
-- Windows và SQL Server Express với instance `SQLEXPRESS` đang chạy.
-- SQL Server Management Studio (SSMS) nếu muốn chạy từng file SQL bằng tay.
+- Windows và SQL Server Database Engine để chứa `BikeStores` và `BikeStoresDW`; có thể dùng instance `.\SQLEXPRESS` hiện tại.
+- Visual Studio với extension **Microsoft Analysis Services Projects** để mở project SSAS.
+- SQL Server Analysis Services **Multidimensional** để triển khai và chạy cube. SQL Server Express chỉ dùng cho dữ liệu quan hệ; cần cài thêm SSAS từ bản Developer phù hợp cho học tập.
+- SQL Server Management Studio (SSMS) để chạy SQL và các truy vấn MDX.
 - Windows PowerShell 5.1 trở lên.
-- Python 3.10 trở lên; phần phân tích chỉ dùng thư viện chuẩn, không cần `pip install`.
+- Python 3.10 trở lên chỉ cần khi sử dụng phần phân tích hoặc tạo dashboard bổ trợ.
 
-## Chạy nhanh
+Visual Studio và extension thiết kế cube là hai thành phần riêng. Xem [cài SSDT và extension Analysis Services](https://learn.microsoft.com/en-us/sql/ssdt/download-sql-server-data-tools-ssdt) và [cài SSAS ở chế độ Multidimensional](https://learn.microsoft.com/en-us/analysis-services/instances/install-windows/install-analysis-services).
+
+## Chạy bài SQL và SSAS
+
+1. Nếu chưa có dữ liệu nguồn `BikeStores`, tạo database này trong SSMS, chọn nó rồi chạy `database/01_create_objects.sql` và `database/02_load_sample_data.sql` một lần. Nếu đã có dữ liệu mẫu thì dùng lại.
+2. Chạy script sau từ thư mục gốc để tạo, nạp và kiểm tra **BikeStoresDW**:
+
+   ```powershell
+   & ".\scripts\Setup-BikeStores-StarSchema.ps1"
+   ```
+
+   Hoặc chạy lần lượt `05_create_star_schema.sql`, `06_load_star_schema.sql`, `07_validate_star_schema.sql` trong SSMS. Script ETL nạp lại các bảng kho dữ liệu chuyên dụng, không sửa các bảng giao dịch nguồn.
+3. Mở [`olap/BikeStoresOLAP.sln`](olap/BikeStoresOLAP.sln) trong Visual Studio. Kiểm tra Data Source trỏ tới `.\SQLEXPRESS`, database `BikeStoresDW`.
+4. Đặt **Deployment → Server** là instance **Analysis Services Multidimensional** đã cài, rồi Build, Deploy và Process cube.
+5. Mở tab **Browser** của cube `BikeStores Sales`; kéo thả measures/dimensions hoặc chạy [các truy vấn MDX](olap/queries/01_sales_analysis.mdx) trong SSMS kết nối Analysis Services.
+
+Hướng dẫn chi tiết, sơ đồ sao và kết quả đối chiếu ở [`olap/README.md`](olap/README.md). Bước tạo kho dữ liệu không dùng Python và không xuất CSV.
+
+## Chạy phần ROLAP và xuất CSV bổ trợ
 
 Mở PowerShell tại thư mục gốc của repository:
 
